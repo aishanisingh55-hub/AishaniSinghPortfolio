@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aishani Singh — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Space canvas layers -->
+  <canvas id="nebulaCanvas"></canvas>
+  <canvas id="starCanvas"></canvas>
+  <canvas id="shootingStarCanvas"></canvas>
+
+  <!-- HUD overlays -->
+  <div class="hud hud-tl">
+    <span class="hud-bracket">[</span>
+    <span class="hud-text mono">RA 05h 34m · DEC +22°</span>
+    <span class="hud-bracket">]</span>
+  </div>
+  <div class="hud hud-tr">
+    <span class="hud-bracket">[</span>
+    <span class="hud-text mono">SECTOR 7G · ONLINE</span>
+    <span class="hud-bracket">]</span>
+  </div>
+  <div class="hud hud-bl">
+    <span class="hud-bracket">[</span>
+    <span class="hud-text mono" id="hudScroll">ALT 0.0 km</span>
+    <span class="hud-bracket">]</span>
+  </div>
+  <div class="hud hud-br">
+    <span class="hud-bracket">[</span>
+    <span class="hud-text mono" id="hudTime">--:--:--</span>
+    <span class="hud-bracket">]</span>
+  </div>
+
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">AS<span class="dot">.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg-glow glow-1"></div>
+    <div class="hero-bg-glow glow-2"></div>
+    <div class="hero-bg-glow glow-3"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Hello, I'm</span>
+      </div>
+      <h1 class="hero-name">
+        <span class="name-line" data-text="Aishani">Aishani</span>
+        <span class="name-line accent-name" data-text="Singh">Singh</span>
+      </h1>
+      <p class="hero-tagline">B.Tech CSE (Data Science) · VIT Vellore</p>
+      <p class="hero-desc">Passionate about data analytics, machine learning, and building software that solves real-world problems.</p>
+      <div class="space-badge">
+        <span class="badge-pulse"></span>
+        <span class="mono">SYSTEM ONLINE · VIT-VLR-2024</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary"><span>Get in Touch</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#about" class="btn-ghost">Explore ↓</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas class="constellation-canvas" id="constellationCanvas" width="400" height="400"></canvas>
+      <div class="orb-ring ring-1"></div>
+      <div class="orb-ring ring-2"></div>
+      <div class="orb-ring ring-3"></div>
+      <div class="planet-wrap">
+        <div class="planet">
+          <div class="planet-surface"></div>
+          <div class="planet-ring-plane"><div class="planet-ring"></div></div>
+          <div class="planet-shine"></div>
+          <div class="planet-atmo"></div>
+        </div>
+      </div>
+      <div class="floating-stat stat-a">9.18<span>CGPA</span></div>
+      <div class="floating-stat stat-b">VIT<span>Vellore</span></div>
+      <div class="floating-stat stat-c">DS<span>Specialist</span></div>
+      <div class="satellite sat-1">
+        <div class="sat-body"></div>
+        <div class="sat-panel sat-l"></div>
+        <div class="sat-panel sat-r"></div>
+      </div>
+      <div class="satellite sat-2">
+        <div class="sat-body"></div>
+        <div class="sat-panel sat-l"></div>
+        <div class="sat-panel sat-r"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-num">01</span>
+        <span class="label-text">About Me</span>
+      </div>
+      <div class="about-layout">
+        <div class="about-left">
+          <h2 class="section-heading">Driven by curiosity,<br><em>powered by data.</em></h2>
+          <p class="about-text">I am a second-year B.Tech student specializing in Computer Science with a focus on Data Science at VIT Vellore. With a strong academic record (CGPA 9.18), I am building a solid foundation in programming, data structures, and analytical problem-solving.</p>
+          <p class="about-text">I actively participate in hackathons, coding challenges, and workshops to sharpen my skills. I am seeking internship opportunities to gain hands-on industry experience and contribute to impactful, data-driven solutions.</p>
+          <div class="space-divider">
+            <span class="divider-dot"></span>
+            <span class="divider-line"></span>
+            <span class="mono divider-label">SIGNAL ACQUIRED</span>
+          </div>
+        </div>
+        <div class="about-right">
+          <div class="stat-card" data-delay="0">
+            <div class="stat-bg"></div>
+            <div class="corner-mark tl"></div><div class="corner-mark tr"></div>
+            <div class="corner-mark bl"></div><div class="corner-mark br"></div>
+            <span class="stat-value">9.18</span>
+            <span class="stat-label">CGPA</span>
+          </div>
+          <div class="stat-card" data-delay="100">
+            <div class="stat-bg"></div>
+            <div class="corner-mark tl"></div><div class="corner-mark tr"></div>
+            <div class="corner-mark bl"></div><div class="corner-mark br"></div>
+            <span class="stat-value">2nd</span>
+            <span class="stat-label">Year</span>
+          </div>
+          <div class="stat-card" data-delay="200">
+            <div class="stat-bg"></div>
+            <div class="corner-mark tl"></div><div class="corner-mark tr"></div>
+            <div class="corner-mark bl"></div><div class="corner-mark br"></div>
+            <span class="stat-value">DS</span>
+            <span class="stat-label">Specialization</span>
+          </div>
+          <div class="stat-card" data-delay="300">
+            <div class="stat-bg"></div>
+            <div class="corner-mark tl"></div><div class="corner-mark tr"></div>
+            <div class="corner-mark bl"></div><div class="corner-mark br"></div>
+            <span class="stat-value">4+</span>
+            <span class="stat-label">Languages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <section id="education">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-num">02</span>
+        <span class="label-text">Education</span>
+      </div>
+      <h2 class="section-heading">Academic Background</h2>
+
+      <div class="edu-universe">
+
+        <!-- SVG circuit lines -->
+        <svg class="edu-circuit" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <linearGradient id="lineGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="lineGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#60a5fa" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#f472b6" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+            </linearGradient>
+            <marker id="arrowPurple" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <circle cx="3" cy="3" r="2" fill="#a78bfa"/>
+            </marker>
+            <marker id="arrowBlue" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <circle cx="3" cy="3" r="2" fill="#60a5fa"/>
+            </marker>
+          </defs>
+
+          <!-- Horizontal line left node to center -->
+          <line x1="155" y1="130" x2="390" y2="130" stroke="url(#lineGrad1)" stroke-width="1.5" class="circuit-line"/>
+          <!-- Vertical drop center -->
+          <line x1="450" y1="150" x2="450" y2="290" stroke="rgba(167,139,250,0.3)" stroke-width="1" stroke-dasharray="4 4" class="circuit-line"/>
+          <!-- Horizontal line center to right node -->
+          <line x1="510" y1="130" x2="745" y2="130" stroke="url(#lineGrad2)" stroke-width="1.5" class="circuit-line"/>
+
+          <!-- Corner dots -->
+          <circle cx="155" cy="130" r="3" fill="#a78bfa" filter="url(#glow)" class="circuit-dot"/>
+          <circle cx="745" cy="130" r="3" fill="#f472b6" filter="url(#glow)" class="circuit-dot"/>
+          <circle cx="450" cy="290" r="3" fill="#60a5fa" filter="url(#glow)" class="circuit-dot"/>
+
+          <!-- Animated pulse dots -->
+          <circle r="4" fill="#a78bfa" opacity="0.9" filter="url(#glow)">
+            <animateMotion dur="3s" repeatCount="indefinite" begin="0s">
+              <mpath href="#path1"/>
+            </animateMotion>
+          </circle>
+          <circle r="4" fill="#f472b6" opacity="0.9" filter="url(#glow)">
+            <animateMotion dur="3s" repeatCount="indefinite" begin="1.5s">
+              <mpath href="#path2"/>
+            </animateMotion>
+          </circle>
+
+          <path id="path1" d="M155,130 L450,130" fill="none"/>
+          <path id="path2" d="M745,130 L510,130" fill="none"/>
+        </svg>
+
+        <!-- Node: current (large, center top) -->
+        <div class="edu-node node-current">
+          <div class="node-hex">
+            <div class="hex-inner">
+              <span class="hex-icon">🎓</span>
+            </div>
+          </div>
+          <div class="node-content">
+            <div class="node-year">2024 — 2028 · Present</div>
+            <h3 class="node-title">B.Tech CSE <span>Data Science</span></h3>
+            <p class="node-place">Vellore Institute of Technology</p>
+            <div class="node-score">
+              <span class="score-bar-wrap"><span class="score-bar" style="--w:91.8%"></span></span>
+              <span class="score-val">CGPA 9.18</span>
+            </div>
+            <div class="node-tags">
+              <span>Machine Learning</span><span>DSA</span><span>Python</span>
+            </div>
+          </div>
+          <div class="node-ring"></div>
+          <div class="node-ring node-ring-2"></div>
+        </div>
+
+        <!-- Node: class 12 -->
+        <div class="edu-node node-left">
+          <div class="node-hex hex-blue">
+            <div class="hex-inner">
+              <span class="hex-icon">📘</span>
+            </div>
+          </div>
+          <div class="node-content">
+            <div class="node-year">2023</div>
+            <h3 class="node-title">Class XII <span>ISC Board</span></h3>
+            <p class="node-place">Metropolitan School</p>
+            <div class="node-score">
+              <span class="score-bar-wrap"><span class="score-bar bar-blue" style="--w:93.75%"></span></span>
+              <span class="score-val">93.75%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node: class 10 -->
+        <div class="edu-node node-right">
+          <div class="node-hex hex-pink">
+            <div class="hex-inner">
+              <span class="hex-icon">📗</span>
+            </div>
+          </div>
+          <div class="node-content">
+            <div class="node-year">2021</div>
+            <h3 class="node-title">Class X <span>ICSE Board</span></h3>
+            <p class="node-place">Metropolitan School</p>
+            <div class="node-score">
+              <span class="score-bar-wrap"><span class="score-bar bar-pink" style="--w:95%"></span></span>
+              <span class="score-val">95%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-num">03</span>
+        <span class="label-text">Skills</span>
+      </div>
+      <h2 class="section-heading">What I Work With</h2>
+      <div class="skills-grid">
+        <div class="skill-block">
+          <div class="skill-block-header">
+            <span class="skill-icon">⌨</span>
+            <h3>Programming</h3>
+            <span class="mono skill-hud">04 TOOLS</span>
+          </div>
+          <div class="skill-pills">
+            <span class="pill">C</span><span class="pill">C++</span><span class="pill">Java</span><span class="pill">Python</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-block-header">
+            <span class="skill-icon">🧠</span>
+            <h3>Core Skills</h3>
+            <span class="mono skill-hud">02 TOOLS</span>
+          </div>
+          <div class="skill-pills">
+            <span class="pill">Data Structures & Algorithms</span><span class="pill">Problem Solving</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-block-header">
+            <span class="skill-icon">🔧</span>
+            <h3>Tools</h3>
+            <span class="mono skill-hud">03 TOOLS</span>
+          </div>
+          <div class="skill-pills">
+            <span class="pill">VS Code</span><span class="pill">Git</span><span class="pill">GitHub</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="skill-block-header">
+            <span class="skill-icon">✦</span>
+            <h3>Interests</h3>
+            <span class="mono skill-hud">03 AREAS</span>
+          </div>
+          <div class="skill-pills">
+            <span class="pill highlight-pill">Data Analytics</span><span class="pill highlight-pill">Machine Learning</span><span class="pill highlight-pill">Software Dev</span>
+          </div>
+        </div>
+        <div class="skill-block wide-block">
+          <div class="skill-block-header">
+            <span class="skill-icon">💬</span>
+            <h3>Soft Skills</h3>
+            <span class="mono skill-hud">06 TRAITS</span>
+          </div>
+          <div class="skill-pills">
+            <span class="pill">Team Collaboration</span><span class="pill">Analytical Thinking</span><span class="pill">Communication</span><span class="pill">Time Management</span><span class="pill">Public Speaking</span><span class="pill">Adaptability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-num">04</span>
+        <span class="label-text">Projects</span>
+      </div>
+      <h2 class="section-heading">Built By Me</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-glow"></div>
+          <div class="project-scanline"></div>
+          <div class="proj-hud-row">
+            <span class="mono proj-id">PROJ-001</span>
+            <span class="proj-status"></span>
+          </div>
+          <div class="project-num">01</div>
+          <h3 class="project-title">GitScope</h3>
+          <p class="project-desc">Explore any GitHub profile with stats, repositories, and top languages using the GitHub API.</p>
+          <div class="project-tech">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span><span class="tech-tag">API</span>
+          </div>
+          
+        </div>
+        <div class="project-card">
+          <div class="project-glow"></div>
+          <div class="project-scanline"></div>
+          <div class="proj-hud-row">
+            <span class="mono proj-id">PROJ-002</span>
+            <span class="proj-status"></span>
+          </div>
+          <div class="project-num">02</div>
+          <h3 class="project-title">Expense Tracker</h3>
+          <p class="project-desc">A web application to manage daily expenses and track spending habits effectively.</p>
+          <div class="project-tech">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-num">05</span>
+        <span class="label-text">Certifications & Achievements</span>
+      </div>
+      <h2 class="section-heading">Milestones</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-hud"><span class="mono">ACH-001</span></div>
+          <div class="cert-icon-wrap"><span>📜</span></div>
+          <h3 class="cert-title">Python Using AI Workshop</h3>
+          <p class="cert-org">AI for Techies — Jun 2025</p>
+          <p class="cert-desc">Hands-on experience using AI-assisted tools for Python development, debugging, and visualization.</p>
+        </div>
+        <div class="cert-card">
+          <div class="cert-hud"><span class="mono">ACH-002</span></div>
+          <div class="cert-icon-wrap"><span>💡</span></div>
+          <h3 class="cert-title">MIDAS Hackathon</h3>
+          <p class="cert-org">Participant</p>
+          <p class="cert-desc">Collaborated on rapid prototyping and solution development under time constraints.</p>
+        </div>
+        <div class="cert-card featured-cert">
+          <div class="cert-hud"><span class="mono">ACH-003 · WORLD RECORD</span></div>
+          <div class="cert-icon-wrap"><span>🏆</span></div>
+          <h3 class="cert-title">International Yoga Day 2025</h3>
+          <p class="cert-org">Habuild — World Record</p>
+          <p class="cert-desc">Contributed to the Official World Record with 7.52 lakh participants from 169 countries.</p>
+          <div class="cert-badge">World Record</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-num">06</span>
+        <span class="label-text">Contact</span>
+      </div>
+      <h2 class="section-heading">Let's Connect</h2>
+      <p class="contact-sub">Open to opportunities, collaborations & conversations.</p>
+      <div class="signal-row">
+        <span class="mono signal-label">SIGNAL STRENGTH</span>
+        <div class="signal-bars">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
+        <span class="mono signal-val">STRONG</span>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:aishanisigh55@gmail.com" class="contact-card">
+          <div class="contact-icon-box">✉</div>
+          <div class="contact-info">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">aishanisigh55@gmail.com</span>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/aishani-singh-3b222633a" target="_blank" class="contact-card">
+          <div class="contact-icon-box">🔗</div>
+          <div class="contact-info">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">aishani-singh</span>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a href="https://github.com/aishanisingh55-hub" target="_blank" class="contact-card">
+          <div class="contact-icon-box">📂</div>
+          <div class="contact-info">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">aishanisingh55-hub</span>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-row">
+        <span class="mono footer-coord">LAT 12.9716° N · LNG 79.1587° E</span>
+        <p>Designed & built by <span class="footer-name">Aishani Singh</span> · 2025</p>
+        <span class="mono footer-coord">VIT VELLORE · INDIA</span>
+      </div>
+      <div class="footer-stars">✦ · ✦ · ✦ · ✦ · ✦</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
